@@ -1,0 +1,49 @@
+name: BWNextUp
+options:
+  deploymentTarget:
+    iOS: "26.0"
+packages:
+  Supabase:
+    url: https://github.com/supabase/supabase-swift
+    exactVersion: 2.55.8
+settings:
+  base:
+    SWIFT_VERSION: 5.0
+    TARGETED_DEVICE_FAMILY: "1"
+    CURRENT_PROJECT_VERSION: 1
+    MARKETING_VERSION: 1.0
+    APP_ID: church.builders.nextup
+    SUPPORTS_MACCATALYST: NO
+targets:
+  BWNextUp:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    configFiles: {Debug: Config/App.xcconfig, Release: Config/App.xcconfig}
+    dependencies:
+      - package: Supabase
+      - target: ScheduleWidgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: Config/App.plist
+        CODE_SIGN_ENTITLEMENTS: Config/App.entitlements
+      configs:
+        Debug: {PUSH_ENV: development}
+        Release: {PUSH_ENV: production}
+  ScheduleWidgets:
+    type: app-extension
+    platform: iOS
+    sources: [Widgets, Shared]
+    configFiles: {Debug: Config/App.xcconfig, Release: Config/App.xcconfig}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID).widgets
+        INFOPLIST_FILE: Config/Widgets.plist
+        CODE_SIGN_ENTITLEMENTS: Config/Widgets.entitlements
+        SKIP_INSTALL: YES
+schemes:
+  BWNextUp:
+    build:
+      targets: {BWNextUp: all}

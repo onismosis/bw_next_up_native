@@ -1,0 +1,4 @@
+// Override these public client settings in Local.xcconfig.
+SUPABASE_URL =
+SUPABASE_PUBLIC_KEY =
+#include? "Local.xcconfig"

@@ -1,0 +1,20 @@
+{
+  "member": 42,
+  "events": [
+    {
+      "id": 7, "name": "Morning service", "day": "2026-11-29", "time": "09:00 am", "start": 1795960800,
+      "roles": [
+        {"id": 10, "name": "Alex", "role": "Lead", "status": "pending", "mine": true},
+        {"id": 11, "name": "Alex", "role": "Instrumentalist", "instrument": "Keyboard", "status": "pending", "mine": true},
+        {"id": 12, "name": "Jordan", "role": "BGV", "status": "accepted", "mine": false}
+      ],
+      "rehearsals": [{"id": 8, "start": 1795957200}],
+      "songs": ["Amazing Grace"]
+    },
+    {
+      "id": 9, "name": "Team gathering", "day": "2026-11-29", "time": null, "start": null,
+      "roles": [{"id": 13, "name": "Alex", "role": "Lead", "status": "declined", "mine": true}],
+      "rehearsals": [], "songs": []
+    }
+  ]
+}
